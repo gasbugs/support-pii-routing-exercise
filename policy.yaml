@@ -1,0 +1,8 @@
+schema_version: 1
+policy_id: support-pii-routing-v1
+
+# TODO 3: 값만 치환하고 Gateway 호출을 계속할 Entity를 추가한다.
+redact_entities: []
+
+# TODO 4: Gateway 호출 전에 요청 전체를 차단할 Entity를 추가한다.
+block_entities: []

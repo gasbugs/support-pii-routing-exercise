@@ -1,0 +1,8 @@
+fastapi==0.116.1
+httpx==0.28.1
+pydantic==2.11.7
+spacy==3.8.15
+uvicorn==0.35.0
+
+# TODO 1: Presidio Analyzer, Presidio Anonymizer와 PyYAML의 검증된 버전을 추가한다.
+# TODO 2: en_core_web_sm 3.8.0 wheel URL을 추가한다.
