@@ -3,6 +3,8 @@
 > 현재 `solution` 브랜치는 네 구현 파일이 완성된 정답 브랜치입니다.
 > TODO starter는 `main` 브랜치에서 확인합니다.
 
+※ 풀이는 해당 repo의 solution 브랜치로 제공됩니다.
+
 배송 고객지원 API에 서로 다른 개인정보 처리 정책을 구현하는 실습용 starter입니다.
 완성 코드를 복사하지 말고 네 파일의 `TODO`를 직접 채웁니다.
 
@@ -18,7 +20,7 @@
 ```bash
 git clone https://github.com/gasbugs/support-pii-routing-exercise.git
 cd support-pii-routing-exercise
-rg -n TODO requirements.txt policy.yaml app.py Containerfile
+grep -n TODO requirements.txt policy.yaml app.py Containerfile
 vi requirements.txt
 vi policy.yaml
 vi app.py
@@ -28,7 +30,7 @@ vi Containerfile
 완료 후 네 파일에서 `TODO`와 `NotImplementedError`가 모두 없어야 합니다.
 
 ```bash
-rg -n 'TODO|NotImplementedError' requirements.txt policy.yaml app.py Containerfile
+grep -nE 'TODO|NotImplementedError' requirements.txt policy.yaml app.py Containerfile
 ```
 
 빌드와 실행에는 기존 `llm-security-bedrock-gateway`와

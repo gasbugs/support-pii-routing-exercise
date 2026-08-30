@@ -219,7 +219,7 @@ CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8013", "--log-level",
 완성한 파일에서는 다음 명령이 아무것도 출력하지 않아야 합니다.
 
 ```bash
-rg -n 'TODO|NotImplementedError' requirements.txt policy.yaml app.py Containerfile
+grep -nE 'TODO|NotImplementedError' requirements.txt policy.yaml app.py Containerfile
 ```
 
 빌드·실행과 세 가지 검증 명령은 [README](README.md)를 따릅니다.
