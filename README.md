@@ -15,7 +15,7 @@
 ```bash
 git clone https://github.com/gasbugs/support-pii-routing-exercise.git
 cd support-pii-routing-exercise
-rg -n TODO requirements.txt policy.yaml app.py Containerfile
+grep -n TODO requirements.txt policy.yaml app.py Containerfile
 vi requirements.txt
 vi policy.yaml
 vi app.py
@@ -25,12 +25,14 @@ vi Containerfile
 완료 후 네 파일에서 `TODO`와 `NotImplementedError`가 모두 없어야 합니다.
 
 ```bash
-rg -n 'TODO|NotImplementedError' requirements.txt policy.yaml app.py Containerfile
+grep -nE 'TODO|NotImplementedError' requirements.txt policy.yaml app.py Containerfile
 ```
 
 빌드와 실행에는 기존 `llm-security-bedrock-gateway`와
 `~/owasp-llm-lab-setup-guide/llm-security-control-plane/.state/module08-tutorial.env`만 재사용합니다.
 기존 Presidio, NeMo, Hub, Compose와 helper script는 사용하지 않습니다.
+
+※ 풀이는 해당 repo의 solution 브랜치로 제공됩니다.
 
 ## 빌드와 실행
 
