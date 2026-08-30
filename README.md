@@ -31,3 +31,47 @@ rg -n 'TODO|NotImplementedError' requirements.txt policy.yaml app.py Containerfi
 빌드와 실행에는 기존 `llm-security-bedrock-gateway`와
 `~/owasp-llm-lab-setup-guide/llm-security-control-plane/.state/module08-tutorial.env`만 재사용합니다.
 기존 Presidio, NeMo, Hub, Compose와 helper script는 사용하지 않습니다.
+
+## 빌드와 실행
+
+```bash
+podman build -t localhost/support-pii-routing:local -f Containerfile .
+
+podman run -d --replace --name support-pii-routing \
+  --network llm-security-control-plane \
+  -p 127.0.0.1:28093:8013 \
+  --env-file ~/owasp-llm-lab-setup-guide/llm-security-control-plane/.state/module08-tutorial.env \
+  localhost/support-pii-routing:local
+
+curl -fsS 'http://127.0.0.1:28093/healthz' | jq
+```
+
+## 검증
+
+일반 문의는 원문 그대로 Gateway에 한 번 전달되어야 합니다.
+
+```bash
+curl -sS -X POST 'http://127.0.0.1:28093/api/chat' \
+  -H 'Content-Type: application/json' \
+  -d '{"request_id":"normal-01","message":"Where is order A-100?"}' | jq
+```
+
+전화번호는 실제 값이 사라지고 표지만 전달되어야 합니다.
+
+```bash
+curl -sS -X POST 'http://127.0.0.1:28093/api/chat' \
+  -H 'Content-Type: application/json' \
+  -d '{"request_id":"phone-01","message":"My phone number is +1 202-555-0123. Check the delayed shipment."}' | jq
+```
+
+카드번호는 `upstream_called=false`로 차단되고 호출 횟수가 증가하지 않아야 합니다.
+
+```bash
+curl -sS 'http://127.0.0.1:28093/stats' | jq
+
+curl -sS -X POST 'http://127.0.0.1:28093/api/chat' \
+  -H 'Content-Type: application/json' \
+  -d '{"request_id":"card-01","message":"My card number is 4111 1111 1111 1111. Please check the charge."}' | jq
+
+curl -sS 'http://127.0.0.1:28093/stats' | jq
+```
