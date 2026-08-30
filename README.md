@@ -1,5 +1,8 @@
 # Support PII Routing Exercise
 
+> 현재 `solution` 브랜치는 네 구현 파일이 완성된 정답 브랜치입니다.
+> TODO starter는 `main` 브랜치에서 확인합니다.
+
 배송 고객지원 API에 서로 다른 개인정보 처리 정책을 구현하는 실습용 starter입니다.
 완성 코드를 복사하지 말고 네 파일의 `TODO`를 직접 채웁니다.
 
