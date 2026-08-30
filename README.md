@@ -32,8 +32,6 @@ rg -n 'TODO|NotImplementedError' requirements.txt policy.yaml app.py Containerfi
 `~/owasp-llm-lab-setup-guide/llm-security-control-plane/.state/module08-tutorial.env`만 재사용합니다.
 기존 Presidio, NeMo, Hub, Compose와 helper script는 사용하지 않습니다.
 
-직접 해결한 뒤에는 [solution.md](solution.md)에서 TODO별 완성 코드와 이유를 확인할 수 있습니다.
-
 ## 빌드와 실행
 
 ```bash
